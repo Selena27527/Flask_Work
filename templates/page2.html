@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My Library (Read Books)</h1>
+<ul>
+    {% for book in books %}
+    <li>
+        <strong>{{ book.title }}</strong> by {{ book.author }} 
+        <a href="{{ url_for('delete_book', id=book.id) }}" style="color: red; margin-left: 10px; text-decoration: none;">[Delete]</a>
+    </li>
+    {% endfor %}  </ul>             {% endblock %}
